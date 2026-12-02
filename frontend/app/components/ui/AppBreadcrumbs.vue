@@ -14,13 +14,13 @@ const visibleItems = computed(() => items.slice(-maxItems));
 
 <template>
     <nav :aria-label="LayoutText.BreadcrumbsLabel">
-        <ol class="flex flex-wrap items-center gap-2">
+        <ol class="flex flex-wrap items-center gap-x-1.5 text-sm sm:gap-x-2 sm:text-base">
             <li
                 v-for="(item, index) in visibleItems"
                 :key="item.label"
-                class="flex items-center gap-2"
+                class="flex items-center gap-1.5 sm:gap-2"
             >
-                <span v-if="index > 0" class="text-sm text-secondary" aria-hidden="true">›</span>
+                <span v-if="index > 0" class="text-xs text-secondary sm:text-sm" aria-hidden="true">›</span>
                 <NuxtLink
                     v-if="item.to"
                     :to="item.to"
