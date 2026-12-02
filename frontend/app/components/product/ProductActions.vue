@@ -45,24 +45,28 @@ const share = async () => {
     <div class="flex flex-wrap gap-2 sm:gap-3">
         <AppButton
             v-if="labelUrl && labelMatched"
+            class="w-full sm:w-auto"
             :to="ROUTES.label(idSor)"
         >
             {{ ProductText.Label }}
         </AppButton>
         <AppButton
             v-else-if="labelUrl"
+            class="w-full sm:w-auto"
             :href="labelUrl"
             external
         >
             {{ ProductText.LabelExternal }}
         </AppButton>
         <AppButton
+            class="w-full sm:w-auto"
             variant="outline"
             :to="ROUTES.alternatives(idSor)"
         >
             {{ ProductText.Alternatives }}
         </AppButton>
         <AppButton
+            class="w-full sm:w-auto"
             variant="outline"
             aria-live="polite"
             @click="share"

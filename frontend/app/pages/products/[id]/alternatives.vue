@@ -141,7 +141,7 @@ useHead({
                 </span>
                 <NuxtLink
                     :to="ROUTES.product(product.idSor)"
-                    class="text-xl font-bold hover:text-primary"
+                    class="inline-flex touch-target items-center self-start text-xl font-bold hover:text-primary"
                 >
                     {{ product.name }}
                 </NuxtLink>

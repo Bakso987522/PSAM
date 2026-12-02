@@ -107,6 +107,7 @@ useHead({
                         {{ ProductText.LabelOpen }}
                     </AppButton>
                     <AppButton
+                        class="w-full sm:w-auto"
                         variant="outline"
                         :href="API_ENDPOINTS.label(product.idSor, product.name, true)"
                         download
@@ -114,6 +115,7 @@ useHead({
                         {{ ProductText.Download }}
                     </AppButton>
                     <AppButton
+                        class="w-full sm:w-auto"
                         variant="outline"
                         :to="ROUTES.product(product.idSor)"
                     >
