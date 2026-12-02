@@ -1,0 +1,89 @@
+\newpage
+\section{Testowanie systemu}
+\label{sec:testowanie}
+
+\subsection{Scenariusz użycia systemu: środek na stonkę w~ziemniakach}
+\label{sec:scenariusz-prezentacji}
+
+Scenariusz przedstawia pełną ścieżkę użytkownika w~systemie, od wyszukania
+środka do udostępnienia jego karty. Obejmuje przypadek użycia PU-03 oraz
+powiązane z~nim przypadki PU-04 -- PU-09. Scenariusz przeprowadzono na danych
+rejestru opublikowanych 01.12.2026.
+
+\textbf{Aktor:} użytkownik nieprofesjonalny (działkowiec).
+
+\textbf{Sytuacja:} użytkownik zauważył stonkę ziemniaczaną na uprawie
+ziemniaka i~chce sprawdzić, jakie środki może legalnie zastosować.
+
+\textbf{Warunki początkowe:} system jest uruchomiony, a~w~bazie danych
+wczytano aktualną wersję danych rejestru.
+
+\textbf{Przebieg:}
+
+\begingroup
+\small
+\begin{longtable}{|p{0.9cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{6.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|}
+\hline
+\textbf{Krok} & \textbf{Działanie użytkownika} & \textbf{Oczekiwany wynik} & \textbf{Wymagania} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Krok} & \textbf{Działanie użytkownika} & \textbf{Oczekiwany wynik} & \textbf{Wymagania} \\
+\hline
+\endhead
+1 & Otwiera stronę główną. & System wyświetla formularz wyszukiwania,
+wybraną rolę oraz informację ,,Dane z~rejestru z~dnia 01.12.2026''. & WF-14 \\
+\hline
+2 & W~polu ,,Uprawa'' wpisuje nazwę z~literówką: \texttt{zienmiak}. &
+System podpowiada uprawę ,,ziemniak''. Użytkownik ją wybiera. & WF-02 \\
+\hline
+3 & W~polu ,,Agrofag'' wpisuje \texttt{stonka zie}. & System podpowiada
+,,stonka ziemniaczana''. Użytkownik ją wybiera. & WF-04 \\
+\hline
+4 & Klika ,,Wyszukaj''. & System wyświetla 122 środki, każdy jeden raz,
+z~substancją czynną, rodzajem środka i~terminem dopuszczenia. & WF-04, WF-11 \\
+\hline
+5 & W~panelu ,,Dodaj filtr'' zmienia rolę na ,,Nieprofesjonalna''
+i~klika ,,Wyszukaj''. & Lista zawęża się do 10 środków dopuszczonych dla
+użytkowników nieprofesjonalnych, m.in. Deltam i~Karate Zeon 050 CS. & WF-05 \\
+\hline
+6 & Wybiera środek Deltam. & System wyświetla kartę środka: substancja
+czynna deltametryna (15~g), termin dopuszczenia do stosowania 15.08.2027,
+zastosowanie w~ziemniaku przeciw stonce ziemniaczanej z~dawką
+4--5~ml/100~m\textsuperscript{2} oraz informacja ,,Okres karencji: sprawdź
+na etykiecie''. & WF-06, WF-07, WF-08, WF-11 \\
+\hline
+7 & Klika ,,Etykieta''. & System otwiera etykietę środka w~formacie PDF. & WF-09 \\
+\hline
+8 & Klika ,,Zamienniki''. & System wyświetla środki o~tym samym składzie,
+np. Decis Ogród 015 EW. & WF-10 \\
+\hline
+9 & Klika ,,Udostępnij'' i~otwiera skopiowany odnośnik w~nowej karcie. &
+System potwierdza skopiowanie odnośnika, a~odnośnik otwiera tę samą kartę
+środka. & WF-16 \\
+\hline
+10 & Wraca na stronę główną. & Środek Deltam jest widoczny na liście
+,,Ostatnio przeglądane''. & WF-15 \\
+\hline
+\end{longtable}
+\endgroup
+
+\textbf{Sytuacja błędna:} użytkownik wpisuje w~polu ,,Uprawa'' nazwę, która
+nie istnieje, np. \texttt{qwerty}. System wyświetla komunikat ,,Brak
+podpowiedzi'' (scenariusz alternatywny 3a).
+
+\textbf{Warunek końcowy:} użytkownik wie, jakich środków może użyć przeciw
+stonce ziemniaczanej na ziemniakach, zapoznał się z~kartą i~etykietą
+wybranego środka oraz może udostępnić kartę innym osobom.
+
+\textbf{Weryfikacja wyników:} liczbę środków z~kroków 4 i~5 porównano
+z~wynikiem niezależnego zapytania SQL do bazy danych, wybierającego
+zastosowania, w~których jednocześnie występują uprawa ,,ziemniak''
+i~agrofag ,,stonka ziemniaczana''. Zapytanie zwróciło 122 środki, w~tym
+10 dopuszczonych dla użytkowników nieprofesjonalnych, co jest zgodne
+z~wynikami wyświetlanymi przez system.
+
+\textbf{Aktualność danych:} dane rejestru są pobierane automatycznie raz
+dziennie z~portalu dane.gov.pl (PU-10). Gdy portal jest niedostępny, system
+działa na poprzedniej wersji danych, a~na ekranie pozostaje data jej
+publikacji (WF-14, WNF-08).
