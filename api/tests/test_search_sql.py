@@ -114,6 +114,33 @@ class SqlShapeTest(unittest.TestCase):
         )
         self.assertEqual(where.count("FROM usage u"), 1)  # WF-04: to samo zastosowanie
 
+class EmptyAndInvalidInputTest(unittest.TestCase):
+    """TC-API-07: puste i niepoprawne dane wejściowe (testy negatywne)."""
+
+    def test_empty_filter_values_are_ignored(self):
+        # ?crops=&pests=%20 - FastAPI przekazuje [""] i [" "]
+        where, params = build_filters(
+            FakeDb(), term=None, crops=[""], pests=[" "], product_types=[""],
+            role="professional",
+        )
+        self.assertEqual(where, "TRUE")
+        self.assertEqual(params, {})
+
+    def test_empty_value_does_not_cancel_real_filter(self):
+        db = FakeDb({"ziemniak": 1})
+        where, params = build_filters(
+            db, term=None, crops=["", "ziemniak"], pests=None, product_types=None,
+            role="professional",
+        )
+        self.assertEqual(params["crop_ids"], [1])
+
+    def test_nul_character_is_removed(self):
+        term = SearchTerm.from_raw(FakeDb(), "ami\x00star")
+        self.assertNotIn("\x00", term.text)
+
+    def test_only_nul_gives_none(self):
+        self.assertIsNone(SearchTerm.from_raw(FakeDb(), "\x00\x00"))
+
 
 class ResolveIdsTest(unittest.TestCase):
     def test_exact_name_does_not_run_fuzzy(self):

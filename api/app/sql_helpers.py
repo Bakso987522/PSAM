@@ -52,7 +52,7 @@ class SearchTerm:
         """Zwraca None, gdy po oczyszczeniu nie zostaje nic do wyszukania."""
         if not raw:
             return None
-        cleaned = " ".join(raw.split())[:MAX_QUERY_LENGTH]
+        cleaned = " ".join(raw.replace("\x00", " ").split())[:MAX_QUERY_LENGTH]
         if not cleaned:
             return None
         row = db.execute(

@@ -39,6 +39,9 @@ def text_order(mode: Mode) -> str:
         f"{NO_MATCH}) + 1)"
     )
 
+def clean_values(values: Optional[list[str]]) -> list[str]:
+    """Usuwa puste wartości filtra (np. ?crops= daje [""]) - pusty filtr ma być pominięty."""
+    return [v.strip() for v in (values or []) if v and v.strip()]
 
 def has_strict_matches(db, term: SearchTerm) -> bool:
     """
@@ -74,6 +77,9 @@ def build_filters(
     - rola "amateur" zostawia tylko środki dla użytkowników nieprofesjonalnych (WF-05),
     - tekst (term) jest dopasowywany w trybie mode: "strict" albo "fuzzy".
     """
+    crops, pests, product_types = (
+        clean_values(crops), clean_values(pests), clean_values(product_types)
+    )
     where = ["TRUE"]
     params: dict = {}
 

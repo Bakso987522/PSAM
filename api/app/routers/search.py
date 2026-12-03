@@ -2,7 +2,7 @@ from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, Query
 
-from app.constants import DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE
+from app.constants import DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE, MAX_PAGE_SIZE
 from app.db import get_db
 from app.search_filters import build_filters, has_strict_matches, text_order
 from app.sql_helpers import SearchTerm
@@ -34,7 +34,7 @@ def search_products(
     pests: Optional[list[str]] = Query(None),
     product_types: Optional[list[str]] = Query(None, alias="productTypes"),
     role: Literal["professional", "amateur"] = "professional",
-    page: int = Query(DEFAULT_PAGE, ge=1),
+    page: int = Query(DEFAULT_PAGE, ge=1, le=MAX_PAGE),
     page_size: int = Query(DEFAULT_PAGE_SIZE, ge=1, le=MAX_PAGE_SIZE),
     # Frontend wysyła tę samą wartość pod nazwą "pageCount" - obie działają.
     page_count: Optional[int] = Query(None, alias="pageCount", ge=1, le=MAX_PAGE_SIZE),

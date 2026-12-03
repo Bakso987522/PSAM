@@ -1,13 +1,21 @@
+import psycopg
 from fastapi import APIRouter, Depends
+from fastapi.responses import JSONResponse
 
+from app.config import settings
 from app.db import get_db
 
 router = APIRouter(tags=["system"])
 
 
 @router.get("/health")
-def health(db=Depends(get_db)):
-    db.execute("SELECT 1")
+def health():
+    """Stan API i bazy. Gdy baza jest niedostępna, zwraca 503 zamiast błędu 500."""
+    try:
+        with psycopg.connect(settings.database_url, connect_timeout=3) as conn:
+            conn.execute("SELECT 1")
+    except psycopg.Error:
+        return JSONResponse(status_code=503, content={"status": "error", "db": False})
     return {"status": "ok", "db": True}
 
 

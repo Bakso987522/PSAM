@@ -11,3 +11,5 @@ MAX_QUERY_LENGTH = 100
 DEFAULT_PAGE = 1
 DEFAULT_PAGE_SIZE = 10
 MAX_PAGE_SIZE = 100
+# Górny limit numeru strony - bez niego OFFSET przy ogromnej wartości kończy się błędem bazy.
+MAX_PAGE = 100_000
